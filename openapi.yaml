@@ -1,0 +1,52 @@
+openapi: 3.0.3
+info:
+  title: Warehouse Inventory & Fulfilment Platform
+  version: 1.0.0
+  description: Portfolio demo API. Synthetic data only.
+servers: [{ url: http://localhost:3000 }]
+security: [{ bearerAuth: [] }]
+paths:
+  /health:
+    get: { summary: Health check, security: [], responses: { '200': { description: OK } } }
+  /api/auth/login:
+    post: { summary: Sign in, security: [], responses: { '200': { description: Token and user }, '401': { description: Invalid credentials } } }
+  /api/products:
+    get: { summary: List/search products, responses: { '200': { description: Paginated products } } }
+    post: { summary: Create product (warehouse+), responses: { '201': { description: Created }, '409': { description: Duplicate SKU/barcode } } }
+  /api/products/lookup/{code}:
+    get: { summary: Barcode or SKU lookup, parameters: [{ name: code, in: path, required: true, schema: { type: string } }], responses: { '200': { description: Product }, '404': { description: Not found } } }
+  /api/locations:
+    get: { summary: Bins with utilisation, responses: { '200': { description: Locations } } }
+    post: { summary: Create bin (warehouse+), responses: { '201': { description: Created } } }
+  /api/stock:
+    get: { summary: Stock rows, responses: { '200': { description: Paginated stock } } }
+  /api/stock/low:
+    get: { summary: Low-stock reorder list, responses: { '200': { description: Low stock } } }
+  /api/stock/adjust:
+    post: { summary: Adjust stock with reason (warehouse+), responses: { '200': { description: Adjusted } } }
+  /api/orders:
+    get: { summary: List orders, responses: { '200': { description: Orders } } }
+    post: { summary: Create order (warehouse+), responses: { '201': { description: Created } } }
+  /api/orders/{id}/allocate:
+    post: { summary: FEFO allocation, parameters: [{ name: id, in: path, required: true, schema: { type: string } }], responses: { '200': { description: Allocated }, '409': { description: Insufficient stock } } }
+  /api/orders/{id}/pick:
+    post: { summary: Record pick (picker+), parameters: [{ name: id, in: path, required: true, schema: { type: string } }], responses: { '200': { description: Picked } } }
+  /api/orders/{id}/transition:
+    post: { summary: Transition order state, parameters: [{ name: id, in: path, required: true, schema: { type: string } }], responses: { '200': { description: Updated }, '409': { description: Illegal transition } } }
+  /api/inbound:
+    post: { summary: Receive goods (warehouse+), responses: { '201': { description: Receipt } } }
+  /api/cycle-counts:
+    get: { summary: List cycle counts, responses: { '200': { description: Counts } } }
+    post: { summary: Start count for a bin, responses: { '201': { description: Created } } }
+  /api/purchase-orders:
+    get: { summary: List purchase orders, responses: { '200': { description: POs } } }
+    post: { summary: Create purchase order, responses: { '201': { description: Created } } }
+  /api/reports/dashboard:
+    get: { summary: Operations dashboard, responses: { '200': { description: Dashboard } } }
+  /api/reports/valuation:
+    get: { summary: Stock valuation (AUD), responses: { '200': { description: Valuation } } }
+  /api/import/products:
+    post: { summary: CSV product import with quarantine, responses: { '200': { description: Import summary } } }
+components:
+  securitySchemes:
+    bearerAuth: { type: http, scheme: bearer }

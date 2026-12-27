@@ -1,0 +1,16 @@
+### Sign in
+POST http://localhost:3000/api/auth/login
+Content-Type: application/json
+
+{"email":"admin@example.com.au","password":"Admin123!"}
+
+### Barcode lookup
+GET http://localhost:3000/api/products/lookup/930000000001
+Authorization: Bearer {{token}}
+
+### Create and allocate an order
+POST http://localhost:3000/api/orders
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"customerName":"Sample Customer","lines":[{"sku":"SKU-TEA-001","qty":5}]}

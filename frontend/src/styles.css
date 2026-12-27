@@ -1,0 +1,11 @@
+:root{font-family:Inter,system-ui,sans-serif;color:#16233a;background:#f4f7fb}
+*{box-sizing:border-box}body{margin:0}.shell{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+aside{background:#0e2a47;color:#fff;padding:24px}aside nav{display:grid;gap:6px;margin-top:20px}
+aside button{background:transparent;color:#dbe7f5;border:0;text-align:left;padding:10px 12px;border-radius:8px;cursor:pointer}
+aside button.active{background:#1b4f82;color:#fff}main{padding:28px;display:grid;gap:18px;align-content:start}
+.card{background:#fff;border:1px solid #dfe8f2;border-radius:14px;padding:18px;overflow:auto}
+.row{display:flex;gap:10px}input{flex:1;padding:11px;border:1px solid #c8d6e6;border-radius:9px}
+button{padding:11px 16px;border:0;border-radius:9px;background:#0f6cbd;color:#fff;cursor:pointer}
+.muted{color:#63768d}.error{color:#b42318}table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:9px;border-bottom:1px solid #e6edf5}.badge{padding:3px 9px;border-radius:99px;background:#e3eefb}
+@media(max-width:760px){.shell{grid-template-columns:1fr}aside nav{grid-template-columns:repeat(2,1fr)}}
